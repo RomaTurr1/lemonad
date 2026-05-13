@@ -1,0 +1,18 @@
+{
+  "info": { "name": "ITSTEP Connect API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    { "name": "Login", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/login", "body": { "mode": "raw", "raw": "{\n  \"email\": \"student@itstep.kz\",\n  \"password\": \"student123\"\n}" } } },
+    { "name": "Register", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/register", "body": { "mode": "raw", "raw": "{\n  \"email\": \"new@student.kz\",\n  \"password\": \"123456\",\n  \"firstName\": \"New\",\n  \"lastName\": \"Student\"\n}" } } },
+    { "name": "Me", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{"key":"token","value":"{{token}}","type":"string"}] }, "url": "{{baseUrl}}/me" } },
+    { "name": "List Posts", "request": { "method": "GET", "url": "{{baseUrl}}/posts" } },
+    { "name": "Create Post", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{"key":"token","value":"{{token}}","type":"string"}] }, "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/posts", "body": { "mode": "raw", "raw": "{\n  \"content\": \"Мой первый пост\"\n}" } } },
+    { "name": "Comment Post", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{"key":"token","value":"{{token}}","type":"string"}] }, "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/posts/1/comments", "body": { "mode": "raw", "raw": "{\n  \"text\": \"Круто!\"\n}" } } },
+    { "name": "List Clubs", "request": { "method": "GET", "url": "{{baseUrl}}/clubs" } },
+    { "name": "List News", "request": { "method": "GET", "url": "{{baseUrl}}/news" } },
+    { "name": "Search", "request": { "method": "GET", "url": "{{baseUrl}}/search?q=web" } }
+  ]
+}

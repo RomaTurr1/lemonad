@@ -1,0 +1,11 @@
+# backend
+backend/itstep.db
+backend/*.db
+backend/tmp/
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+
+# system
+.DS_Store
